@@ -92,12 +92,23 @@ Example request:
 
 The API returns the generated answer, supplier record IDs, extracted filters and any warnings.
 
+### LLM Limitations
+
+During testing, I noticed that the local Llama 3.2 (3B) model sometimes omitted supplier records while generating answers, even when Python had correctly retrieved all the matching records. In some cases, it also misunderstood the filters extracted from the question.
+
+This is one of the reasons I chose to keep the actual data processing in Python rather than depending entirely on the LLM.
+
+Python and Pandas handle filtering, sorting and retrieving supplier records. Ollama is used to understand natural-language questions and generate readable responses based on the retrieved data.
+
+My intention was to use Python for processing and Ollama for communication, rather than allowing the LLM to make all the data-related decisions. This reduces the risk of incorrect results, although the LLM can still make mistakes when interpreting questions or generating answers.
+
 ## What I Would Improve With More Time
 
 - Add automated tests for different types of questions and edge cases.
 - Improve how the application handles more complex natural-language questions.
 - Add stronger validation for the input data and extracted filters.
 - Explore embeddings and a vector database if the dataset becomes larger or contains more unstructured information.
+- Improve the LLM's accuracy and reliability so that it consistently generates complete and correct answers from the records retrieved by Python.
 
 ## AI Tools Used
 
